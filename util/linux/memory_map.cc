@@ -284,6 +284,7 @@ bool MemoryMap::Initialize(PtraceConnection* connection) {
     maps_file.SetString(contents);
     DelimitedFileReader maps_file_reader(&maps_file);
 
+    mappings_.clear();
     ParseResult result;
     while ((result = ParseMapsLine(&maps_file_reader, &mappings_)) ==
            ParseResult::kSuccess) {
